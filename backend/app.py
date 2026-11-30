@@ -70,12 +70,14 @@ def register():
     )
 
     connection.commit()
+    user_id = cursor.lastrowid
 
     cursor.close()
     connection.close()
 
     return jsonify({
-        "message": "User registered successfully"
+        "message": "User registered successfully",
+        "user_id": user_id
     })
 
 @app.route("/login", methods=["POST"])

@@ -68,7 +68,27 @@ if (registerForm) {
 
             const fullName = document.getElementById("fullName").value;
             const email = document.getElementById("email").value;
+
+            if (!email.includes("@")) {
+                alert("Please enter a valid email address.");
+
+                return;
+            }
+
             const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (password.length < 8) {
+                alert("Password must be at least 8 characters long.");
+
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match.");
+
+                return;
+            }
 
             console.log("Submitting registration...");
 
@@ -90,10 +110,12 @@ if (registerForm) {
             console.log(response);
 
             const data = await response.json();
+            console.log(data);
 
             localStorage.setItem(
                 "loggedInUser",
                 JSON.stringify({
+                    user_id: data.user_id,
                     full_name: fullName,
                     email: email,
                     role: "customer"
@@ -111,6 +133,25 @@ if (registerForm) {
             alert("Registration failed. Check console.");
 
         }
+
+    });
+
+}
+
+const showPassword = document.getElementById("showPassword");
+
+if (showPassword) {
+
+    showPassword.addEventListener("change", () => {
+
+        const password = document.getElementById("password");
+
+        const confirmPassword = document.getElementById("confirmPassword");
+
+        const type = showPassword.checked ? "text" : "password";
+
+        password.type = type;
+        confirmPassword.type = type;
 
     });
 

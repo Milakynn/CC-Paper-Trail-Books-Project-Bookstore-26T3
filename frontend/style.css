@@ -126,6 +126,22 @@ nav a:hover {
     background-color: #1d4ed8;
 }
 
+.show-password {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.show-password input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+.show-password label {
+    margin: 0;
+}
+
 /* this is for books.html */
 .search-section {
     text-align: center;
