@@ -1,5 +1,5 @@
 CREATE DATABASE IF NOT EXISTS paper_trail_books;
-CHARACTER SET utf8mb4
+CHARACTER SET utf8mb4;
 COLLATE utf8mb4_unicode_ci;
 
 USE paper_trail_books;
